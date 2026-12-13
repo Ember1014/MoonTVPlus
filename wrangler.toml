@@ -4,6 +4,11 @@ compatibility_flags = ["nodejs_compat"]
 main = "./cloudflare-worker.ts"
 minify = true
 
+# 自定义域名（同一 Cloudflare 账号下的 20051115.xyz；必须是顶层字段）
+routes = [
+  { pattern = "tv.20051115.xyz", custom_domain = true }
+]
+
 # 静态资源配置
 # Cloudflare Workers Assets 用于服务静态文件
 [assets]
@@ -31,11 +36,6 @@ new_sqlite_classes = ["WatchRoomHub"]
 # 触发器要想生效，入口必须导出 scheduled —— 见 cloudflare-worker.ts。
 [triggers]
 crons = ["0 1 * * *"]
-
-# 自定义域名（同一 Cloudflare 账号下的 20051115.xyz）
-routes = [
-  { pattern = "tv.20051115.xyz", custom_domain = true }
-]
 
 # 注意：[vars] 必须留在文件最后。
 # cloudflare-deploy.yml 是用 `echo >> wrangler.toml` 追加环境变量的，
